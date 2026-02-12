@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CS & Maths Interface</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#001a33,#003366);
+}
+
+.container{
+    text-align:center;
+    width:100%;
+}
+
+button{
+    padding:14px 30px;
+    margin:12px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#00c6ff;
+    cursor:pointer;
+    color:white;
+}
+
+.scene{
+    display:none;
+}
+
+.character{
+    width:240px;
+    margin-top:20px;
+    border-radius:15px;
+}
+
+.cloud{
+    margin:25px auto;
+    background:white;
+    color:black;
+    padding:20px 35px;
+    border-radius:50px;
+    width:350px;
+}
+
+.typing{
+    font-size:20px;
+    border-right:3px solid black;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+/* Full screen PDF */
+iframe{
+    width:100%;
+    height:100vh;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- START -->
+    <div id="start">
+        <h1>Select Your Interface</h1>
+        <button onclick="openCS()">CS</button>
+        <button onclick="openMaths()">Maths & Statistics</button>
+    </div>
+
+    <!-- CS SCENE -->
+    <div id="csScene" class="scene">
+        <img src="robot.png" class="character">
+        <div class="cloud">
+            <div id="csText" class="typing"></div>
+        </div>
+    </div>
+
+    <!-- CS PDF -->
+    <div id="csPDF" class="scene">
+        <iframe src="cs.pdf"></iframe>
+    </div>
+
+    <!-- MATHS SCENE -->
+    <div id="mathScene" class="scene">
+        <img src="owl.png" class="character">
+        <div class="cloud">
+            <div id="mathText" class="typing"></div>
+        </div>
+    </div>
+
+    <!-- MATHS PDF -->
+    <div id="mathPDF" class="scene">
+        <iframe src="maths.pdf"></iframe>
+    </div>
+
+</div>
+
+<script>
+let interval;
+
+function typeText(el,msg,callback){
+    clearInterval(interval);
+    el.innerHTML="";
+    let i=0;
+    interval=setInterval(()=>{
+        if(i<msg.length){
+            el.innerHTML+=msg[i++];
+        } else{
+            clearInterval(interval);
+            if(callback) setTimeout(callback,1500);
+        }
+    },80);
+}
+
+function openCS(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("csScene").style.display="block";
+
+    typeText(
+        document.getElementById("csText"),
+        "Welcome to CS Interface 2026",
+        function(){
+            document.getElementById("csScene").style.display="none";
+            document.getElementById("csPDF").style.display="block";
+        }
+    );
+}
+
+function openMaths(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("mathScene").style.display="block";
+
+    typeText(
+        document.getElementById("mathText"),
+        "Welcome to Maths & Statistics Interface 2026",
+        function(){
+            document.getElementById("mathScene").style.display="none";
+            document.getElementById("mathPDF").style.display="block";
+        }
+    );
+}
+</script>
+
+</body>
+</html>
